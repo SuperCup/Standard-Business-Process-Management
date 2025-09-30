@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标准业务流程管理系统</title>
+    <link href="./assets/css/main.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-gray-900">标准业务流程管理系统</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="admin/index.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-cog mr-1"></i>业务流程管理
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- 页面标题 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    业务流程指引平台
+                </h2>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                    为业务人员提供标准化流程指引，确保项目高效推进
+                </p>
+            </div>
+        </div>
+
+        <!-- 三大业务模块 -->
+        <div class="px-4 py-8 sm:px-0">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                
+                        <!-- 到店营销 -->
+                        <div class="business-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="window.location.href='business/daodian/index.html'">
+                            <div class="p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-store text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900">到店营销</h3>
+                                        <p class="text-sm text-blue-600 font-medium">点击查看详细流程 →</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 mb-4">通过微信支付、支付宝、抖音本地生活、美团团购在商超便利渠道、传统小店渠道发放优惠券并完成支付核销的业务</p>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-800 mb-2">涉及平台</h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">微信支付</span>
+                                            <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">支付宝</span>
+                                            <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">抖音本地生活</span>
+                                            <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">美团团购</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-800 mb-2">品牌私域开发</h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">小程序</span>
+                                            <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">公众号</span>
+                                            <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">企业微信</span>
+                                            <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">H5活动</span>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-800 mb-2">投放渠道规划</h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full">品牌直播</span>
+                                            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full">零售直播</span>
+                                            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full">平台直播</span>
+                                            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full">达人投放</span>
+                                            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full">内容制作</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium" onclick="createBusinessProcess('到店营销')">
+                                        创建流程
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 即时零售 -->
+                        <div class="business-card bg-white rounded-lg shadow-lg overflow-hidden opacity-60 cursor-not-allowed">
+                            <div class="p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-shipping-fast text-gray-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-500">即时零售</h3>
+                                        <p class="text-sm text-gray-400 font-medium">暂未开放</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-400 mb-4">xxx</p>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-500 mb-2">核心能力</h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-500 mb-2">运营效果</h4>
+                                        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+                                            <div>• xxx</div>
+                                            <div>• xxx</div>
+                                            <div>• xxx</div>
+                                            <div>• xxx</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <button class="w-full bg-gray-300 text-gray-500 py-2 px-4 rounded-lg cursor-not-allowed text-sm font-medium" disabled>
+                                        敬请期待
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 物码营销 -->
+                        <div class="business-card bg-white rounded-lg shadow-lg overflow-hidden opacity-60 cursor-not-allowed">
+                            <div class="p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-qrcode text-gray-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-500">物码营销</h3>
+                                        <p class="text-sm text-gray-400 font-medium">暂未开放</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-400 mb-4">xxx</p>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-500 mb-2">核心能力</h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                            <span class="px-2 py-1 bg-gray-50 text-gray-400 text-xs rounded-full">xxx</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-gray-500 mb-2">运营效果</h4>
+                                        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+                                            <div>• xxx</div>
+                                            <div>• xxx</div>
+                                            <div>• xxx</div>
+                                            <div>• xxx</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <button class="w-full bg-gray-300 text-gray-500 py-2 px-4 rounded-lg cursor-not-allowed text-sm font-medium" disabled>
+                                        敬请期待
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+        </div>
+
+        <!-- 我的任务 -->
+        <div class="px-4 py-8 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <div class="px-6 py-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">我的任务</h3>
+                        <a href="tasks/list/index.html" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            查看全部 →
+                        </a>
+                    </div>
+                    
+                    <!-- 最近任务 -->
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-900 mb-4">最近任务</h4>
+                        <div id="recent-tasks" class="space-y-3">
+                            <div class="text-center py-8 text-gray-500">
+                                <i class="fas fa-tasks text-4xl mb-4"></i>
+                                <p>暂无任务</p>
+                                <p class="text-sm mt-2">点击业务模块创建新任务</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-sm text-gray-500">
+                <p>&copy; 2024 标准业务流程管理系统. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>

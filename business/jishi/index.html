@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>即时零售 - 标准业务流程管理系统</title>
+    <link href="../../assets/css/main.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="../../index.html" class="text-xl font-bold text-gray-900">标准业务流程管理系统</a>
+                    </div>
+                    <div class="ml-8">
+                        <nav class="flex space-x-4">
+                            <a href="../../index.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
+                                <i class="fas fa-home mr-1"></i>首页
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="../../admin/index.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-cog mr-1"></i>业务流程管理
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- 页面标题 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-shipping-fast text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">即时零售</h1>
+                        <p class="mt-2 text-lg text-gray-600">快速配送零售解决方案标准流程</p>
+                    </div>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="downloadCases('jishi')" class="btn btn-outline">
+                        <i class="fas fa-download mr-2"></i>下载案例
+                    </button>
+                    <button onclick="showCreateTaskModal()" class="btn btn-primary">
+                        <i class="fas fa-plus mr-2"></i>创建待办
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 业务能力介绍 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden mb-8">
+                <div class="px-6 py-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">业务能力介绍</h2>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-boxes text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">快速商品上架</h3>
+                            <p class="text-sm text-gray-600">支持批量商品导入，快速完成商品信息录入和价格配置</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-warehouse text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">智能库存调配</h3>
+                            <p class="text-sm text-gray-600">基于销售预测和库存水位，智能调配商品库存分布</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-route text-purple-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">配送路径优化</h3>
+                            <p class="text-sm text-gray-600">AI算法优化配送路径，提升配送效率，降低配送成本</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-smile text-yellow-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">用户体验提升</h3>
+                            <p class="text-sm text-gray-600">实时订单跟踪，配送时效保障，提升用户购物体验</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 标准流程阶段 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <div class="px-6 py-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">标准流程阶段</h2>
+                    <div class="space-y-6" id="stagesContainer">
+                        <!-- 阶段内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 运营效果展示 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <div class="px-6 py-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">预期运营效果</h2>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-green-900">配送时效</h3>
+                                    <p class="text-2xl font-bold text-green-600">30分钟</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-green-700">平均配送时间控制在30分钟内，满足即时需求</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-percentage text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-blue-900">履约率提升</h3>
+                                    <p class="text-2xl font-bold text-blue-600">95%+</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-blue-700">通过智能调配，订单履约率达到95%以上</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-chart-line text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-purple-900">销售增长</h3>
+                                    <p class="text-2xl font-bold text-purple-600">40-60%</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-purple-700">即时零售模式带来显著的销售增长</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 创建待办任务模态框 -->
+    <div id="createTaskModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">创建即时零售待办任务</h3>
+                <button onclick="hideCreateTaskModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createTaskForm" onsubmit="handleCreateTask(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="form-label">任务名称</label>
+                        <input type="text" id="taskName" class="form-input" placeholder="请输入任务名称" required>
+                    </div>
+                    <div>
+                        <label class="form-label">关联项目编号</label>
+                        <input type="text" id="projectCode" class="form-input" placeholder="请输入项目编号" required>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-medium text-gray-900 mb-2">将包含以下标准流程阶段：</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• 需求分析 (2-3天)</li>
+                            <li>• 商品上架 (1-2天)</li>
+                            <li>• 配送网络 (3-5天)</li>
+                            <li>• 系统对接 (5-7天)</li>
+                            <li>• 运营监控 (持续进行)</li>
+                            <li>• 效果评估 (定期进行)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" onclick="hideCreateTaskModal()" class="btn btn-secondary">
+                        取消
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus mr-2"></i>创建任务
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        // 页面特定的JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            renderStages();
+        });
+
+        function renderStages() {
+            const container = document.getElementById('stagesContainer');
+            // 使用新的流程图渲染函数
+            container.innerHTML = window.BusinessProcessSystem.renderProcessFlow('jishi');
+        }
+
+        function showCreateTaskModal() {
+            document.getElementById('createTaskModal').style.display = 'flex';
+        }
+
+        function hideCreateTaskModal() {
+            document.getElementById('createTaskModal').style.display = 'none';
+            document.getElementById('createTaskForm').reset();
+        }
+
+        function handleCreateTask(event) {
+            event.preventDefault();
+            
+            const taskName = document.getElementById('taskName').value;
+            const projectCode = document.getElementById('projectCode').value;
+            
+            if (window.BusinessProcessSystem.createTask('jishi', taskName, projectCode)) {
+                hideCreateTaskModal();
+                setTimeout(() => {
+                    if (confirm('任务创建成功！是否跳转到待办列表查看？')) {
+                        window.location.href = '../../tasks/list/';
+                    }
+                }, 500);
+            }
+        }
+
+        // 使用全局函数
+        function downloadCases(businessType) {
+            window.BusinessProcessSystem.downloadCases(businessType);
+        }
+    </script>
+</body>
+</html>

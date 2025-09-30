@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物码营销 - 标准业务流程管理系统</title>
+    <link href="../../assets/css/main.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="../../index.html" class="text-xl font-bold text-gray-900">标准业务流程管理系统</a>
+                    </div>
+                    <div class="ml-8">
+                        <nav class="flex space-x-4">
+                            <a href="../../index.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
+                                <i class="fas fa-home mr-1"></i>首页
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="../../admin/index.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-cog mr-1"></i>业务流程管理
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- 页面标题 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-qrcode text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">物码营销</h1>
+                        <p class="mt-2 text-lg text-gray-600">基于物码的精准营销解决方案标准流程</p>
+                    </div>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="downloadCases('wuma')" class="btn btn-outline">
+                        <i class="fas fa-download mr-2"></i>下载案例
+                    </button>
+                    <button onclick="showCreateTaskModal()" class="btn btn-primary">
+                        <i class="fas fa-plus mr-2"></i>创建待办
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 业务能力介绍 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden mb-8">
+                <div class="px-6 py-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">业务能力介绍</h2>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-qrcode text-purple-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">物码生成管理</h3>
+                            <p class="text-sm text-gray-600">支持二维码、条形码等多种物码类型，批量生成和管理</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-chart-bar text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">扫码数据分析</h3>
+                            <p class="text-sm text-gray-600">实时统计扫码行为，分析用户画像和消费习惯</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-bullhorn text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">个性化营销</h3>
+                            <p class="text-sm text-gray-600">基于扫码数据，推送个性化营销内容和优惠活动</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-shield-alt text-red-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">防伪溯源</h3>
+                            <p class="text-sm text-gray-600">提供产品防伪验证和全链路溯源查询功能</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 标准流程阶段 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <div class="px-6 py-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">标准流程阶段</h2>
+                    <div class="space-y-6" id="stagesContainer">
+                        <!-- 阶段内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 运营效果展示 -->
+        <div class="px-4 py-6 sm:px-0">
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <div class="px-6 py-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">预期运营效果</h2>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-eye text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-purple-900">扫码率提升</h3>
+                                    <p class="text-2xl font-bold text-purple-600">25-40%</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-purple-700">通过优化物码设计和营销策略，提升扫码参与率</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-users text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-blue-900">用户转化</h3>
+                                    <p class="text-2xl font-bold text-blue-600">15-25%</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-blue-700">扫码用户向付费用户的转化率显著提升</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-shield-check text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-green-900">防伪效果</h3>
+                                    <p class="text-2xl font-bold text-green-600">99%+</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-green-700">有效防范假冒伪劣产品，保护品牌价值</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 创建待办任务模态框 -->
+    <div id="createTaskModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">创建物码营销待办任务</h3>
+                <button onclick="hideCreateTaskModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createTaskForm" onsubmit="handleCreateTask(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="form-label">任务名称</label>
+                        <input type="text" id="taskName" class="form-input" placeholder="请输入任务名称" required>
+                    </div>
+                    <div>
+                        <label class="form-label">关联项目编号</label>
+                        <input type="text" id="projectCode" class="form-input" placeholder="请输入项目编号" required>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-medium text-gray-900 mb-2">将包含以下标准流程阶段：</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• 物码策略 (2-3天)</li>
+                            <li>• 码生成配置 (1-2天)</li>
+                            <li>• 营销活动 (3-4天)</li>
+                            <li>• 数据分析 (持续进行)</li>
+                            <li>• 防伪溯源 (持续进行)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" onclick="hideCreateTaskModal()" class="btn btn-secondary">
+                        取消
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus mr-2"></i>创建任务
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        // 页面特定的JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            renderStages();
+        });
+
+        function renderStages() {
+            const container = document.getElementById('stagesContainer');
+            // 使用新的流程图渲染函数
+            container.innerHTML = window.BusinessProcessSystem.renderProcessFlow('wuma');
+        }
+
+        function showCreateTaskModal() {
+            document.getElementById('createTaskModal').style.display = 'flex';
+        }
+
+        function hideCreateTaskModal() {
+            document.getElementById('createTaskModal').style.display = 'none';
+            document.getElementById('createTaskForm').reset();
+        }
+
+        function handleCreateTask(event) {
+            event.preventDefault();
+            
+            const taskName = document.getElementById('taskName').value;
+            const projectCode = document.getElementById('projectCode').value;
+            
+            if (window.BusinessProcessSystem.createTask('wuma', taskName, projectCode)) {
+                hideCreateTaskModal();
+                setTimeout(() => {
+                    if (confirm('任务创建成功！是否跳转到待办列表查看？')) {
+                        window.location.href = '../../tasks/list/';
+                    }
+                }, 500);
+            }
+        }
+
+        // 使用全局函数
+        function downloadCases(businessType) {
+            window.BusinessProcessSystem.downloadCases(businessType);
+        }
+    </script>
+</body>
+</html>
