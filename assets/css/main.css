@@ -769,64 +769,6 @@ table tr:hover {
     font-size: 0.75rem;
 }
 
-/* 流程阶段容器样式 - 优化版 */
-.process-stages {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 3rem;
-    margin: 4rem 0;
-    padding: 2rem;
-    flex-wrap: wrap;
-    position: relative;
-}
-
-/* 页面整体布局优化 */
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-/* 标题区域优化 */
-.page-header {
-    text-align: center;
-    margin: 3rem 0 4rem 0;
-    padding: 2rem 0;
-}
-
-.page-title {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, #3b82f6, #6366f1);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.page-subtitle {
-    font-size: 1.25rem;
-    color: #64748b;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-/* 内容区域间距优化 */
-.main-content {
-    padding: 2rem 0;
-}
-
-.section {
-    margin-bottom: 4rem;
-}
-
-.section:last-child {
-    margin-bottom: 2rem;
-}
-
 /* 响应式设计 */
 @media (max-width: 1200px) {
     .process-flow-container {
@@ -842,11 +784,6 @@ table tr:hover {
     .flow-connector {
         width: 40px;
         margin: 0 8px;
-    }
-    
-    .process-stages {
-        gap: 2rem;
-        margin: 3rem 0;
     }
 }
 
@@ -883,14 +820,6 @@ table tr:hover {
         background: linear-gradient(180deg, #3b82f6 0%, #6366f1 50%, #3b82f6 100%);
         background-size: 100% 200%;
         animation: flowAnimationVertical 2s ease-in-out infinite;
-    }
-    
-    .process-stages {
-        flex-direction: column;
-        align-items: center;
-        gap: 2rem;
-        margin: 2rem 0;
-        padding: 1rem;
     }
 }
 
